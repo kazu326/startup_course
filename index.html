@@ -49,17 +49,12 @@
         .page-cta-button {
             position: absolute;
             bottom: 13.5%;
-            /* さらに下方へ */
             left: 50%;
             transform: translateX(-50%);
             width: 65%;
-            /* 画像のボタン幅に合わせる */
             height: 10%;
-            /* ボタンの高さに合わせる */
-            background-color: rgba(201, 168, 76, 0.1);
-            /* 調整しやすいよう薄く色を付ける（最終的に透明に） */
-            border: 1px dashed rgba(255, 255, 255, 0.4);
-            /* 確認用 */
+            background-color: transparent;
+            border: none;
             cursor: pointer;
             z-index: 100;
             display: block;
@@ -266,11 +261,65 @@
         <img src="images/6.png" alt="Page 6">
         <img src="images/7.png" alt="Page 7">
         <img src="images/8.png" alt="Page 8">
+
+        <!-- 中間CTA（8〜9ページの画像の後に挿入） -->
+        <div style="
+          background: #1a1a1a;
+          border: 1px solid #C9A84C;
+          padding: 40px 24px;
+          text-align: center;
+          margin: 0 auto;
+        ">
+            <p style="color:#fff; font-size:16px; 
+            line-height:2; margin-bottom:24px;">
+                今の自分に何が必要か、<br>
+                分かった気がしませんか？
+            </p>
+            <a href="#" style="
+            display:block;
+            background: linear-gradient(135deg,#C9A84C,#8B6914);
+            color:#000;
+            font-weight:bold;
+            padding:16px;
+            border-radius:8px;
+            text-decoration:none;
+            font-size:16px;
+          ">まずは詳細を確認する</a>
+        </div>
+
         <img src="images/9.png" alt="Page 9">
         <img src="images/10.png" alt="Page 10">
         <img src="images/11.png" alt="Page 11">
         <img src="images/12.png" alt="Page 12">
         <img src="images/13.png" alt="Page 13">
+
+        <!-- 中間CTA：STEP説明後 -->
+        <div style="
+          background:#1a1a1a;
+          border-top:1px solid #C9A84C;
+          border-bottom:1px solid #C9A84C;
+          padding:48px 24px;
+          text-align:center;
+          margin:0 auto;
+        ">
+            <p style="color:#fff;font-size:18px;
+            line-height:2;margin-bottom:8px;">
+                ここまで読んで、
+            </p>
+            <p style="color:#C9A84C;font-size:22px;
+            font-weight:bold;margin-bottom:32px;">
+                「このままでは変わらない」と<br>感じた方へ。
+            </p>
+            <a href="#" style="
+            display:block;
+            background:linear-gradient(135deg,#C9A84C,#8B6914);
+            color:#000;font-weight:bold;
+            padding:18px;border-radius:8px;
+            text-decoration:none;font-size:17px;
+            max-width:480px;margin:0 auto;
+          ">まずは詳細を確認する →</a>
+        </div>
+
         <img src="images/14.png" alt="Page 14">
         <img src="images/15.png" alt="Page 15">
 
@@ -291,6 +340,7 @@
         <img src="images/24.png" alt="Page 24">
         <img src="images/25.png" alt="Page 25">
         <img src="images/26.png" alt="Page 26">
+        <img class="page-img" src="images/28.png" alt="">
 
         <!-- FAQ Section -->
         <div class="faq-section">
