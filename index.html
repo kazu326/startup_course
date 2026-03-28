@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スタートアップ講習 | 特別LP</title>
+    <style>
+        :root {
+            --bg-color: #0D0D0D;
+            --gold-color: #C9A84C;
+            --text-color: #FFFFFF;
+            --container-width: 600px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            position: relative;
+            background-color: var(--bg-color);
+        }
+
+        img {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        /* 特別処理: page16 (16.png) */
+        .page-cta-wrapper {
+            position: relative;
+            display: block;
+        }
+
+        .page-cta-button {
+            position: absolute;
+            bottom: 13.5%;
+            /* さらに下方へ */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 65%;
+            /* 画像のボタン幅に合わせる */
+            height: 10%;
+            /* ボタンの高さに合わせる */
+            background-color: rgba(201, 168, 76, 0.1);
+            /* 調整しやすいよう薄く色を付ける（最終的に透明に） */
+            border: 1px dashed rgba(255, 255, 255, 0.4);
+            /* 確認用 */
+            cursor: pointer;
+            z-index: 100;
+            display: block;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 40px 20px;
+            background-color: var(--bg-color);
+        }
+
+        .faq-title {
+            text-align: center;
+            color: var(--gold-color);
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid var(--gold-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background-color: #1A1A1A;
+            color: var(--gold-color);
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .faq-question:hover {
+            background-color: #262626;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            background-color: #0D0D0D;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            padding: 0 20px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 15px 20px;
+        }
+
+        /* Floating Button */
+        .floating-cta {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--gold-color);
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(201, 168, 76, 0.4);
+            z-index: 1000;
+            transition: transform 0.3s, background-color 0.3s;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-cta:hover {
+            transform: scale(1.05);
+            background-color: #d4b865;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            transition: transform 0.5s ease;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            border-left: 5px solid var(--gold-color);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast-content {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Exit Intent Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: #1A1A1A;
+            border: 2px solid var(--gold-color);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-title {
+            color: var(--gold-color);
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .modal-text {
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .modal-btn {
+            background-color: var(--gold-color);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: #FFF;
+            font-size: 24px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 100%;
+            }
+
+            .floating-cta {
+                width: auto;
+                left: auto;
+                right: 20px;
+                bottom: 20px;
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Images 1-15 -->
+        <img src="images/1.png" alt="Page 1">
+        <img src="images/2.png" alt="Page 2">
+        <img src="images/3.png" alt="Page 3">
+        <img src="images/4.png" alt="Page 4">
+        <img src="images/5.png" alt="Page 5">
+        <img src="images/6.png" alt="Page 6">
+        <img src="images/7.png" alt="Page 7">
+        <img src="images/8.png" alt="Page 8">
+        <img src="images/9.png" alt="Page 9">
+        <img src="images/10.png" alt="Page 10">
+        <img src="images/11.png" alt="Page 11">
+        <img src="images/12.png" alt="Page 12">
+        <img src="images/13.png" alt="Page 13">
+        <img src="images/14.png" alt="Page 14">
+        <img src="images/15.png" alt="Page 15">
+
+        <!-- Special Page 16 -->
+        <div class="page-cta-wrapper">
+            <img src="images/16.png" alt="Page 16">
+            <a href="#" class="page-cta-button" id="cta-btn-16"></a>
+        </div>
+
+        <!-- Images 17-26 -->
+        <img src="images/17.png" alt="Page 17">
+        <img src="images/18.png" alt="Page 18">
+        <img src="images/19.png" alt="Page 19">
+        <img src="images/20.png" alt="Page 20">
+        <img src="images/21.png" alt="Page 21">
+        <img src="images/22.png" alt="Page 22">
+        <img src="images/23.png" alt="Page 23">
+        <img src="images/24.png" alt="Page 24">
+        <img src="images/25.png" alt="Page 25">
+        <img src="images/26.png" alt="Page 26">
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2 class="faq-title">よくあるご質問</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">ついていけるか不安です</div>
+                <div class="faq-answer">
+                    その不安はとても自然です。実際、多くの方が同じ不安を感じています。<br>
+                    この講習は、<br>
+                    ・最大3人までの少人数制<br>
+                    ・理解度に応じた進行<br>
+                    ・その場でのフィードバック<br>
+                    によって、つまずいたまま進まない設計になっています。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">忙しくても参加できますか？</div>
+                <div class="faq-answer">
+                    週1回・60分の講習なので、スケジュール調整はしやすい設計です。<br>
+                    ただし、講習時間以外の振り返りや理解は必要です。「完全に任せればOK」という形ではないため、最低限の時間は確保できる方に向いています。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">すでに少し知識がありますが、それでも意味はありますか？</div>
+                <div class="faq-answer">
+                    はい、あります。むしろ多いのが、「知識はあるけど使えない状態」 です。<br>
+                    この講習では、<br>
+                    ・知識を整理し<br>
+                    ・実際に使える形に変える<br>
+                    ことを目的としているため、一度学んだことがある方にも有効です。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">どんな人が向いていますか？</div>
+                <div class="faq-answer">
+                    ・本気でトレードを身につけたい方<br>
+                    ・なんとなくの状態から抜け出したい方<br>
+                    ・自分で判断できるようになりたい方
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">逆に、向いていない人は？</div>
+                <div class="faq-answer">
+                    ・楽して稼ぎたい方<br>
+                    ・答えだけを知りたい方<br>
+                    ・受け身のままでいたい方
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">1回で理解できなかった場合はどうなりますか？</div>
+                <div class="faq-answer">
+                    問題ありません。理解できるまで、その場で確認・修正しながら進めます。ただし、「分からないまま進むこと」はありません。
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">なぜ2ヶ月という期間なのですか？</div>
+                <div class="faq-answer">
+                    短すぎると身につかず、長すぎるとダレてしまいます。<br>
+                    これまでの経験上、基礎 → 実践 → 修正まで一通り回せる最短ラインが約2ヶ月という設計になっています。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Button -->
+    <a href="#" class="floating-cta">今すぐ申し込む</a>
+
+    <!-- Toast UI -->
+    <div id="scroll-toast" class="toast">
+        <div class="toast-content">🎉 現在、特別キャンペーン実施中！</div>
+    </div>
+
+    <!-- Modal UI -->
+    <div id="exit-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">限定特典を<br>受け取りませんか？</h2>
+            <p class="modal-text">ページを離れる前に、無料カウンセリングの枠を確保することをお勧めします。</p>
+            <a href="#" class="modal-btn">詳しく見る</a>
+        </div>
+    </div>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Scroll Toast (50%)
+        let toastShown = false;
+        window.addEventListener('scroll', () => {
+            const scrollPercent = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight * 100;
+            if (scrollPercent > 50 && !toastShown) {
+                const toast = document.getElementById('scroll-toast');
+                toast.classList.add('show');
+                toastShown = true;
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 5000);
+            }
+        });
+
+        // Exit Intent Modal
+        let modalShown = false;
+        document.addEventListener('mouseleave', (e) => {
+            if (e.clientY < 0 && !modalShown) {
+                document.getElementById('exit-modal').style.display = 'flex';
+                modalShown = true;
+            }
+        });
+
+        document.querySelector('.close-modal').addEventListener('click', () => {
+            document.getElementById('exit-modal').style.display = 'none';
+        });
+
+        document.getElementById('exit-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('exit-modal')) {
+                document.getElementById('exit-modal').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>
